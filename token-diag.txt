@@ -1,0 +1,83 @@
+--- repo permissions field
+{
+  "id": 1479413149,
+  "node_id": "R_kgDOWC4NnQ",
+  "name": "openpan",
+  "full_name": "simalth-wang/openpan",
+  "private": false,
+  "owner": {
+    "login": "simalth-wang",
+    "id": 258955700,
+    "node_id": "U_kgDOD29ZtA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/258955700?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/simalth-wang",
+    "html_url": "https://github.com/simalth-wang",
+    "followers_url": "https://api.github.com/users/simalth-wang/followers",
+    "following_url": "https://api.github.com/users/simalth-wang/following{/other_user}",
+    "gists_url": "https://api.github.com/users/simalth-wang/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/simalth-wang/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/simalth-wang/subscriptions",
+    "organizations_url": "https://api.github.com/users/simalth-wang/orgs",
+    "repos_url": "https://api.github.com/users/simalth-wang/repos",
+    "events_url": "https://api.github.com/users/simalth-wang/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/simalth-wang/received_events",
+    "type": "User",
+    "user_view_type": "pu
+--- actions workflow permissions setting
+{
+  "message": "Resource not accessible by integration",
+  "documentation_url": "https://docs.github.com/rest/actions/permissions#get-default-workflow-permissions-for-a-repository",
+  "status": "403"
+}
+
+HTTP 403
+--- GET releases
+HTTP 200
+--- POST releases (dry tag test)
+{
+  "url": "https://api.github.com/repos/simalth-wang/openpan/releases/464928998",
+  "assets_url": "https://api.github.com/repos/simalth-wang/openpan/releases/464928998/assets",
+  "upload_url": "https://uploads.github.com/repos/simalth-wang/openpan/releases/464928998/assets{?name,label}",
+  "html_url": "https://github.com/simalth-wang/openpan/releases/tag/untagged-1a570dcf8103614ca7f7",
+  "id": 464928998,
+  "author": {
+    "login": "github-actions[bot]",
+    "id": 41898282,
+    "node_id": "MDM6Qm90NDE4OTgyODI=",
+    "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+    "html_url": "https://github.com/apps/github-actions",
+    "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+    "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+    "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+    "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+    "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+    "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+    "type": "Bot",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "node_id": "RE_kwDOWC4Nnc4btkDm",
+  "tag_name": "v0.0.0-probe",
+  "target_commitish": "main",
+  "name": "probe",
+  "draft": true,
+  "immutable": false,
+  "prerelease": false,
+  "created_at": "2026-12-01T14:51:15Z",
+  "updated_at": "2026-12-01T14:51:15Z",
+  "published_at": null,
+  "assets": [
+
+  ],
+  "tarball_url": null,
+  "zipball_url": null,
+  "body": null
+}
+
+HTTP 201
