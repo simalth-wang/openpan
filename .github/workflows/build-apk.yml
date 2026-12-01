@@ -1,0 +1,57 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch source bundle
+        env:
+          SOURCE_BUNDLE: https://aka.doubaocdn.com/s/m5QIOytaCF
+        run: |
+          curl -fsSL -o source.zip "$SOURCE_BUNDLE"
+          unzip -q source.zip
+          ls -d open_pan
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Build release APK
+        run: |
+          cd open_pan
+          flutter pub get
+          flutter build apk --release
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p out
+          cp open_pan/build/app/outputs/flutter-apk/app-release.apk out/OpenPan-1.0.0.apk
+          ls -lh out
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-apk
+          name: OpenPan 1.0.0 APK
+          body: |
+            OpenPan 1.0.0 通用 APK（arm64-v8a / armeabi-v7a / x86_64 三合一）。
+            applicationId: org.dtio.openpan.app
+            签名：Flutter 开发期 debug keystore，仅供安装试用，不能上架。
+          files: out/OpenPan-1.0.0.apk
+          fail_on_unmatched_files: true
